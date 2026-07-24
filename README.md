@@ -145,6 +145,10 @@ Returns `{ "status": "ok" }` — used for uptime checks after deployment.
 
 `htmlParser.js`'s title extraction is naive about malformed markup: on truncated or badly unclosed HTML (missing `</title>`, `</head>`, etc.), the title field can end up including whatever content followed it in the source rather than `null` or a clean truncation. The parser never *crashes* on this input (see the "degrades gracefully on truncated markup" test), but the value it returns for genuinely broken pages is best-effort, not correct. With more time I'd add a sanity check — cap the extracted title's length, or fall back to `null` if it contains what look like un-decoded HTML tags — so the failure mode is "no title" instead of "wrong-looking title." I'd also move the private-IP range logic in `validateUrl.js` behind a small, independently-tested module, since right now it's easy to add a new range and forget to also add its test case (it's currently exercised by only one route-level test rather than direct unit tests).
 
+## AI Usage
+
+AI tools (ChatGPT and Claude) were used throughout the project to assist with implementation, code generation, debugging, refining logic, improving unit tests, deployment (Render and Vercel). AI suggestions were reviewed, adapted, and integrated as needed, and the final implementation, testing, and verification were completed by me.
+
 ## Deployment
 
 - **Frontend → Vercel**: import `frontend/` as the project root, set `VITE_API_BASE_URL` to your deployed backend URL.
