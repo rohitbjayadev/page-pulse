@@ -1,0 +1,240 @@
+.monitor {
+  border-radius: 10px;
+  padding: 10px;
+  background: linear-gradient(180deg, #e2ddd1, #cfc8b8);
+  border: 1.5px solid #a89e88;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 4px 6px 0 var(--paper-grid);
+  transition: box-shadow 0.4s ease;
+}
+
+.monitor--idle-glow {
+  animation: monitor-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes monitor-breathe {
+  0%,
+  100% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 4px 6px 0 var(--paper-grid), 0 0 0 rgba(255, 183, 74, 0);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 4px 6px 0 var(--paper-grid), 0 0 22px rgba(255, 183, 74, 0.35);
+  }
+}
+
+.monitor--compact {
+  max-width: 100%;
+}
+
+/* decorative perforation strip, like a printer/receipt edge */
+.monitor__bezel-strip {
+  display: flex;
+  gap: 6px;
+  padding: 0 4px 8px;
+}
+
+.monitor__hole {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a89e88;
+  opacity: 0.7;
+}
+
+.monitor__screen {
+  position: relative;
+  border-radius: 5px;
+  background: radial-gradient(120% 140% at 15% 0%, #16241c, #0b120d 75%);
+  padding: 14px 14px 10px;
+  min-height: 80px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.monitor--full .monitor__screen {
+  min-height: 156px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.monitor__readout-label {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- score readout (full size, post-scan) --- */
+
+.monitor__score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-score);
+}
+
+.monitor__score-number {
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #f4f1e8;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitor__score-grade {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: rgba(244, 241, 232, 0.6);
+}
+
+.is-good .monitor__score-number {
+  color: #6ee7b7;
+}
+.is-warn .monitor__score-number {
+  color: #ffb74a;
+}
+.is-bad .monitor__score-number {
+  color: #ff6b5b;
+}
+
+.is-idle .monitor__trace-path {
+  stroke: var(--warn);
+  opacity: 0.55;
+  animation: idle-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes idle-pulse {
+  0%,
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+  85% {
+    opacity: 0.75;
+  }
+}
+
+.monitor__idle-blip {
+  fill: var(--warn);
+  filter: drop-shadow(0 0 4px rgba(255, 183, 74, 0.9));
+  offset-path: path("M0,40 L400,40");
+  animation: idle-blip-travel 3.2s ease-in-out infinite;
+}
+
+@keyframes idle-blip-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* --- trace line (idle / result state) --- */
+
+.monitor__trace-svg {
+  width: 100%;
+  height: 46px;
+  display: block;
+}
+
+.monitor__baseline {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+.monitor__trace-path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 0;
+  stroke: rgba(255, 255, 255, 0.25);
+}
+
+.is-good .monitor__trace-path {
+  stroke: #6ee7b7;
+  filter: drop-shadow(0 0 3px rgba(110, 231, 183, 0.5));
+}
+.is-warn .monitor__trace-path {
+  stroke: #ffb74a;
+  filter: drop-shadow(0 0 3px rgba(255, 183, 74, 0.5));
+}
+.is-bad .monitor__trace-path,
+.is-error .monitor__trace-path {
+  stroke: #ff6b5b;
+  filter: drop-shadow(0 0 3px rgba(255, 107, 91, 0.5));
+}
+
+/* --- scan log (loading state) --- */
+
+.monitor__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.monitor__log-line {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(110, 231, 183, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.monitor__log-line.is-active {
+  color: #6ee7b7;
+}
+
+.monitor__log-caret {
+  color: #ffb74a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monitor__log-line.is-active {
+    animation: monitor-flicker 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes monitor-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 560px) {
+  .monitor--full .monitor__screen {
+    min-height: 140px;
+  }
+  .monitor__score-number {
+    font-size: 2.8rem;
+  }
+}
